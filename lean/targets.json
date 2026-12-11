@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-015905-982D-GallardoRahavandrainyCollatzEqualDegrees",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Work in $\\mathbb{F}_2[x]$ and let $M_1=x^2+x+1$. An odd polynomial is one coprime to $x(x+1)$. For nonzero $S$, let $v_x(S)$ and $v_{x+1}(S)$ denote the multiplicities of the respective linear factors and define\n$$\n\\operatorname{odd}(S)=\\frac{S}{x^{v_x(S)}(x+1)^{v_{x+1}(S)}}.\n$$\nFor each $n\\ge 4$ take $A_0=x^n+x+1$, set $A_1=\\operatorname{odd}(A_0)$, and for each $k\\ge 1$ put $A_{2k}=1+M_1A_{2k-1}$ and $A_{2k+1}=\\operatorname{odd}(A_{2k})$. The finite odd subsequence starts at $A_1$ and includes its first occurrence of $1$ as the last term.\n\nGallardo and Rahavandrainy conjectured that, if $s$ is the greatest positive integer with $2^{s+1}\\le n$, then for every positive integer $t\\le s-1$ the finite odd subsequence contains $2^t$ terms of the same degree $d_t$. When $t=1$ the specified terms are $A_5,A_7$. When $t=2$ they are $A_9,A_{11},A_{13},A_{15}$.\n\nThe authors’ table on page 9 refutes the conjecture as stated. For $n=32$ it gives the degree list $[32,28,24,24,16,16,16,16,0]$. Here $s=4$ and $t=3$ is allowed, so the conjecture requires eight terms of one degree. The largest multiplicity of a degree in the list is four.",
+          "title": "Gallardo and Rahavandrainy’s 2025 Conjecture 3.2 on equal degrees in binary polynomial Collatz sequences",
+          "value": "The conjecture predicts how many terms share one degree in the finite odd sequence for this trinomial family. The authors’ own table refutes the claimed range at a power of two."
+        },
+        "zh": {
+          "statement": "在 $\\mathbb{F}_2[x]$ 中令 $M_1=x^2+x+1$。与 $x(x+1)$ 互素的多项式称为奇多项式。对非零多项式 $S$，令 $v_x(S)$ 和 $v_{x+1}(S)$ 分别为各自线性因子的重数，并定义\n$$\n\\operatorname{odd}(S)=\\frac{S}{x^{v_x(S)}(x+1)^{v_{x+1}(S)}}.\n$$\n对每个 $n\\ge 4$，取 $A_0=x^n+x+1$，令 $A_1=\\operatorname{odd}(A_0)$。对每个 $k\\ge 1$，令 $A_{2k}=1+M_1A_{2k-1}$，并令 $A_{2k+1}=\\operatorname{odd}(A_{2k})$。有限奇子序列从 $A_1$ 开始，以首次出现的 $1$ 为末项。\n\nGallardo 与 Rahavandrainy 猜测，若 $s$ 为满足 $2^{s+1}\\le n$ 的最大正整数，则对每个满足 $t\\le s-1$ 的正整数 $t$，有限奇子序列中都有 $2^t$ 项的次数同为 $d_t$。当 $t=1$ 时，原文指定 $A_5,A_7$。当 $t=2$ 时，原文指定 $A_9,A_{11},A_{13},A_{15}$。\n\n原文第 9 页的表格给出了反例。取 $n=32$，表中次数依次为 $[32,28,24,24,16,16,16,16,0]$。此时 $s=4$，故允许取 $t=3$，猜想要求八个同次数项。表中同一次数最多出现四次。",
+          "title": "Gallardo 与 Rahavandrainy 的 2025 年猜想 3.2（二元多项式 Collatz 奇子序列中的等次数项）",
+          "value": "这项猜想预测这族三项式的有限奇子序列中有多少项共享同一次数。作者的表格在一个二的幂次处给出了反例。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Luis H. Gallardo",
+          "Olivier Rahavandrainy"
+        ],
+        "locator": "Section 3.2, Conjecture 3.2, page 10.",
+        "path": "README.md",
+        "prior_credit": "The authors define the transformation in Section 1, prove termination in Theorem 1.2 and monotonicity of odd degrees in Lemma 2.3, and report the computation in the trinomial table on page 9.",
+        "revision": "7d3e8e1dbc6929087f87a6fa5d6abb2f7dd59ab1",
+        "sha256": "48f735e70bdd337fdb9fcb14d393a0d2e1360661bbfdf561905ace2d819e47a1"
+      },
+      "state": "preparing",
+      "target_digest": "d0a48c0a240e1dbb3a6d76507ba111a53fb81e3123c8d0482a2ac3be7cd0a923"
+    }
+  }
 }
