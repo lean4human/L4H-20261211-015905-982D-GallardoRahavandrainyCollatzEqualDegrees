@@ -24,6 +24,30 @@
           "value": "这项猜想预测这族三项式的有限奇子序列中有多少项共享同一次数。作者的表格在一个二的幂次处给出了反例。"
         }
       },
+      "review": {
+        "boundary_cases": "n=4 至 7 时内层范围为空，n=8、16、32 依次首次容许 t=1、2、3。首次一计入序列，后续固定尾部从计数范围排除。",
+        "correspondence": {
+          "conclusion": "有限奇子序列含 2^t 个同次数项。当 t 为一或二且满足量化条件时，分别用原文指定的两项和四项。",
+          "correspondence": "零基 oddSeq j 对应 A₂ⱼ₊₁，h 是首达一的索引。StrictMono index 选出不同位置，natDegree 共同等于 d，并由 t 的分支锁定两组位置。",
+          "definitions": "在 F₂[x] 固定 M₁，剥去 x 与 x+1 的所有幂得到奇部，递推从 A₁ 开始，每步先乘 M₁ 加一再取奇部，并在首次一处终止。",
+          "hypotheses": "n 为至少四的自然数，起始式为 xⁿ+x+1。对每个正整数 t，最大 s 的限制 t≤s−1 等价于 2^(t+2)≤n。",
+          "reviewer": "site-review-c3qrc1WWwS8QcFWM6kOWDzO6v_gYqi5-VD9AQF4s91w",
+          "scope": "冻结命题对应 arXiv:2510.07530v1 第 3.2 节猜想 3.2 的正向全称断言。第 9 页第一张奇子序列次数表的 n=32 行否证该断言。第 10 页猜想 3.3 单独陈述长度等式。",
+          "source_statement": "Section 3.2, Conjecture 3.2, p. 10, transcribed with ^ for superscripts and _ for subscripts. “We have two conjectures for A = x^n + x + 1 when n ≥ 4: Conjecture 3.2. Let s be the greatest positive integer such that n − 2^(s+1) ≥ 0. Then, for any positive integer t ≤ s − 1, the odd sequence contains 2^t polynomials which have the same degree d_t. In particular, d_1 = deg(A_5) = deg(A_7) and d_2 = deg(A_9) = deg(A_11) = deg(A_13) = deg(A_15).”"
+        },
+        "dependencies": "第 3 至 4 页给出乘子、奇部和递推，定理 1.2 及第 7 页推论 2.9 支撑有限前缀，第 6 页引理 2.3 支撑次数单调不增。消去 s 用二次幂的严格单调性。",
+        "domains": "Lean 中 n、t、h、位置和次数取自然数，系数在 ZMod 2，选择函数以 Fin(2^t) 为定义域。",
+        "evidence": {
+          "audit_sha256": "22bbe424fb907519f04b97f3cfc29b402744df7e036fb75c8032f801bc201942",
+          "owner_pull_request": 1,
+          "proposal_sha256": "068bddaf8c5a7681817853d215f32cd4c01a57ac0a05d2403e6427311d77efa9"
+        },
+        "nonvacuity": "n=32、s=4、t=3 满足全部前提。按第 4 页递推在 F₂[x] 逐步剥离线性因子，复得第 9 页九项次数，首次一位于零基索引 8，最多四项共享同一次数。",
+        "preparer": "site-publication-491c1f813715bfbf3817d82594ddf99dac613457",
+        "reviewer": "site-review-c3qrc1WWwS8QcFWM6kOWDzO6v_gYqi5-VD9AQF4s91w",
+        "source_sha256": "079b607e6bf58fe405af085fc35efd6821955813235556e1cb8dfeaa4349105f",
+        "target_digest": "d0a48c0a240e1dbb3a6d76507ba111a53fb81e3123c8d0482a2ac3be7cd0a923"
+      },
       "source": {
         "authors": [
           "Luis H. Gallardo",
@@ -35,7 +59,7 @@
         "revision": "491c1f813715bfbf3817d82594ddf99dac613457",
         "sha256": "079b607e6bf58fe405af085fc35efd6821955813235556e1cb8dfeaa4349105f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d0a48c0a240e1dbb3a6d76507ba111a53fb81e3123c8d0482a2ac3be7cd0a923"
     }
   }
