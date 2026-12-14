@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "在根 0 和 1 处，M₁ 的取值均为一。在特征二中 x−1 与 x+1 是同一个线性因子。",
+      "clause": "coefficient-field-and-multiplier",
+      "conclusion": "Lean 中 X ^ 2 + X + 1 的系数和次数与 M₁ 完全对应，随后用于奇项更新。",
+      "definitions": "ZMod 2 是含两个元素的域，(ZMod 2)[X] 对应 F₂[x]。X 是多项式变量，M 的三个系数均为一。",
+      "dependencies": "原文第 3 页给出乘子和奇性定义。Lean 使用 Mathlib 的 ZMod 和 Polynomial 运算。",
+      "hypotheses": "原文第 3 页把动力系统置于 F₂[x]，乘子固定为 x²+x+1。双语题面给出相同定义。",
+      "nonvacuity": "乘子是次数二的非零多项式，因此与任意奇多项式的乘积仍为非零且次数至少为二。",
+      "quantifiers": "对每个允许的自然数 n，同一系数域和乘子用于所有迭代步。M 在 n 的量词之前固定。",
+      "scope_and_credit": "这是 Gallardo 与 Rahavandrainy 的二元多项式设定，猜想 3.2 只对该固定动力系统断言同次数项。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若某因子不整除 S，相应重数为零。常数一的奇部仍是一，分母为一。初始三项式的两个重数都是零。",
+      "clause": "odd-part",
+      "conclusion": "商恰是去掉 x 和 x+1 的所有因子后的奇部。商在 0 和 1 处均非零，等价于原文的互素定义。",
+      "definitions": "rootMultiplicity 0 与 rootMultiplicity 1 分别计算 x 和 x+1 的因子重数，/ₘ 表示除以首一多项式。",
+      "dependencies": "原文第 3 至 4 页定义奇性和两个赋值。首一除法在此用于整除情形，ZMod 2 中减一等于加一。",
+      "hypotheses": "两个线性因子互素，所以各自的完整幂的乘积整除每个非零 S，且该乘积是首一的。",
+      "nonvacuity": "初始三项式因 n≥4 而非零。奇项 F 非零且 M₁F 的次数至少为二，因此递推分子 1+M₁F 也非零。",
+      "quantifiers": "题面定义适用于每个非零输入 S。Lean 的局部函数在初始三项式和后续递推的分子上调用。",
+      "scope_and_credit": "此处采用原文定义的二元多项式奇部，并保留两个根在各自重数上的作用。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=4 仍在外层范围内，此时已存在 s=1。若 n=4 至 7，内层没有可取的正整数 t。",
+      "clause": "starting-trinomial",
+      "conclusion": "Lean 构造的 A 是原文的 A₀。奇子序列从其奇部 A₁ 开始；因 A 在两个根上取值均为一，A₁=A₀。",
+      "definitions": "Lean 的 X ^ n + X + 1 同时记录首项、一次项和常数项，三项式的次数恰为 n。",
+      "dependencies": "此条依赖同一 F₂ 系数域和原文第 10 页猜想之前的共同三项式条件。",
+      "hypotheses": "原文第 10 页在给出两条猜想前统一指定 A=xⁿ+x+1 和 n≥4，双语题面与假设都保留该条件。",
+      "nonvacuity": "n=32 满足外层范围并产生实际的有限奇子序列，原文第 9 页可逐项核对。",
+      "quantifiers": "对所有满足 n≥4 的自然数取唯一初始三项式 A。Lean 的外层全称量词覆盖每个此类 n。",
+      "scope_and_credit": "三项式族对应第 9 页 Tₙ 一栏。第 10 页的两条猜想共享初值，当前目标只取猜想 3.2。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "第一个后继使用原文 k=1 和 Lean j=0。到达一之后的递推仍有定义，有限序列的范围由首达条件取定。",
+      "clause": "odd-recurrence",
+      "conclusion": "归纳得 oddSeq j=A₂ⱼ₊₁。初值是 A₁，下一项是先算 A₂ 再取奇部得到的 A₃。",
+      "definitions": "Nat.rec 的初值为 oddPart A，后继由 step F＝oddPart(1+M*F) 给出。偶项作为 step 的输入出现。",
+      "dependencies": "原文第 4 页定义交替递推。Lean 的 Nat.rec 和局部 step 对应每个偶项与奇部合成后的更新。",
+      "hypotheses": "每次输入给 oddPart 的多项式非零。前一奇项已有非零奇性，乘上次数二的 M 后加一仍非零。",
+      "nonvacuity": "n=32 时从零基索引零到八逐步按 F₂ 长除法计算，所得次数与第 9 页 Tₙ 行逐项一致。",
+      "quantifiers": "原文对每个 k≥1 先给偶项 A₂ₖ 再取奇部。Lean 的零基索引 j 遍历每个自然数。",
+      "scope_and_credit": "递推属于原作者的二元多项式 Collatz 变换。冻结目标的结论针对这条递推得到的奇子序列。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "冻结族的 A₁ 次数为 n≥4。对反例 n=32，首次一在零基索引八，对应原文 A₁₇。",
+      "clause": "finite-odd-prefix",
+      "conclusion": "首达条件与原文收尾约定一致，并使结论中抽取的同次数项全部处于有限序列的合法位置。",
+      "definitions": "有限奇子序列用零基闭区间 0 至 h 表示，末项为首次出现的一，选取条件 index j≤h 包含该末项。",
+      "dependencies": "原文第 4 页定理 1.2、第 7 页推论 2.9 和第 9 页表格共同给出首达终止的解释。",
+      "hypotheses": "原文定理 1.2 保证非零初值到达一。自然数索引取首次命中位置；一次命中后迭代保持一。",
+      "nonvacuity": "对 n=32，九个位置组成完整的有限前缀，度数零只出现一次，终止后的一无法参与计数。",
+      "quantifiers": "对每个符合条件的 n、t，Lean 存在量化首达索引 h，并对所有 i<h 要求 oddSeq i≠1。",
+      "scope_and_credit": "第 4 页定理 1.2 和第 7 页推论 2.9 给出以一收尾的奇子序列，冻结目标以首达条件表达此范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最小可行 t=1 在 n=8 开始。t=2 在 n=16 开始，t=3 在 n=32 开始。幂次等号边界全部保留。",
+      "clause": "admissible-exponents",
+      "conclusion": "若 t≤s−1 则 t+2≤s+1。反向从 2^(t+2)≤n 得 t+1 可作为 s 的候选，从而 t≤s−1。",
+      "definitions": "2^(s+1)≤n<2^(s+2) 刻画 s 的最大性。t≥1 时，指数的严格单调性消去 s，得到 2^(t+2)≤n。",
+      "dependencies": "推导只用自然数上二次幂的严格单调和无界性。n≥4 保证 s=1 是一个可行候选。",
+      "hypotheses": "忽略不可行的 t 是由前件限制量词所表达的。原文 n−2^(s+1)≥0 等价于同一个弱不等式。",
+      "nonvacuity": "n=32 时 s=4，t=3 满足 1≤t≤s−1 且 2^(t+2)=32，足以实例化原命题。",
+      "quantifiers": "对每个 n≥4，s 是最大可行正整数。对每个正整数 t，原文的 t≤s−1 对应 Lean 的内层全称量词及边界。",
+      "scope_and_credit": "第 10 页猜想采用弱不等式。等号可取的 n=32、t=3 正是第 9 页反例所用的边界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "正整数 t 使 2^t≥2，唯一的末项一无法提供两个零次数项。相同次数允许从更长的同次数段选取。",
+      "clause": "equal-degrees",
+      "conclusion": "从有限奇序列取 2^t 个同次数项可将其位置排序得到 Lean 见证。反向读取索引函数的像即可得到这些项。",
+      "definitions": "StrictMono 保证所选位置彼此不同，natDegree 读取对应非零多项式的次数，存在的 d 对应原文 dₜ。",
+      "dependencies": "第 6 页引理 2.3 给出奇项次数单调不增，同次数位置之间的各项也同次数。第 9 页反例只需逐次数计数即可验证。",
+      "hypotheses": "所选位置必须位于首次一结束的有限奇子序列内。对 n 和 t 的前提与第 10 页猜想的量化范围一致。",
+      "nonvacuity": "n=32、t=3 要求八个不同位置，复算的最大次数重数为四，因此原书面断言和冻结目标均可由同一反例否证。",
+      "quantifiers": "每个允许的 n、t 各自存在一个共同次数 d 及一个从 Fin(2^t) 到自然数的严格递增位置函数。",
+      "scope_and_credit": "原文编号 3.2 给出同次数存在断言，原作者在第 9 页同时给出反例数据。Lean 保留原断言的正向命题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n<8 时第一组不生效，n<16 时第二组不生效。t≥3 时位置由同次数存在断言自由选择。",
+      "clause": "prescribed-small-groups",
+      "conclusion": "t=1 时 2+j.val 遍历二个指定位置，t=2 时 4+j.val 遍历四个指定位置，且各组均取相应 dₜ。",
+      "definitions": "由于 oddSeq j=A₂ⱼ₊₁，零基位置 2、3 映到 A₅、A₇，位置 4、5、6、7 映到 A₉、A₁₁、A₁₃、A₁₅。",
+      "dependencies": "两组见证依赖原文第 4 页的奇项编号和第 10 页猜想 3.2 的 In particular 句。",
+      "hypotheses": "两组沿用外层 n≥4 和正整数 t 的范围要求。前一组自 n≥8 生效，后一组自 n≥16 生效。",
+      "nonvacuity": "n=32 的第 9 页算例及独立复算均给出第一组次数同为二十四、第二组同为十六。该例在另一个允许值 t=3 处失效。",
+      "quantifiers": "在 t=1 或 t=2 各自落入原文范围时，两条蕴含要求该 t 的全部 Fin 索引选择恰为指定位置。",
+      "scope_and_credit": "原文 d₁、d₂ 的指定等式均有对应条款。第 10 页猜想 3.3 单独陈述两列长度。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "068bddaf8c5a7681817853d215f32cd4c01a57ac0a05d2403e6427311d77efa9",
+  "repository": "lean4human/L4H-20261211-015905-982D-GallardoRahavandrainyCollatzEqualDegrees",
+  "reviewer_operation": "site-review-c3qrc1WWwS8QcFWM6kOWDzO6v_gYqi5-VD9AQF4s91w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "第 10 页猜想 3.2 的三项式族、起始次数范围、最大正整数 s、全部合格 t、同次数项数和两个指定组均有 Lean 对应。第 9 页第一张次数表的 n=32 行与第 4 页递推的独立复算逐项一致。取 s=4、t=3，等号边界符合原文。首次一在索引八，九项中任一次数最多出现四次，违反八个不同位置必须同次数的结论，因此足以否证完整全称命题。同版管理详情将第 10 页列为 original-conjecture，将第 9 页该行列为 prior-solution，并登记 written-result 与 proved-in-source。第 4 页定理 1.2 和第 6 页引理 2.3 分别支撑终止与次数单调性。固定长度上界声明只控制序列长度，完整形式化否证仍待提供。",
+  "source_digest": "079b607e6bf58fe405af085fc35efd6821955813235556e1cb8dfeaa4349105f",
+  "target_id": "proposition"
+}
