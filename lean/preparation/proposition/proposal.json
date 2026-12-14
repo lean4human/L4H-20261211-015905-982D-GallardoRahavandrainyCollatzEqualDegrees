@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work in $\\mathbb{F}_2[x]$ and let $M_1=x^2+x+1$.",
+      "id": "coefficient-field-and-multiplier",
+      "lean_fragment": "  let M : (ZMod 2)[X] := X ^ 2 + X + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An odd polynomial is one coprime to $x(x+1)$. For nonzero $S$, let $v_x(S)$ and $v_{x+1}(S)$ denote the multiplicities of the respective linear factors and define\n$$\n\\operatorname{odd}(S)=\\frac{S}{x^{v_x(S)}(x+1)^{v_{x+1}(S)}}.\n$$",
+      "id": "odd-part",
+      "lean_fragment": "  let oddPart := fun S : (ZMod 2)[X] =>\n    S /ₘ (X ^ S.rootMultiplicity 0 * (X - C 1) ^ S.rootMultiplicity 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take $n\\in\\mathbb{N}$ with $n\\ge 4$ and start from $A=x^n+x+1$ in $\\mathbb{F}_2[x]$.",
+      "id": "starting-trinomial",
+      "lean_fragment": "  ∀ n : ℕ, 4 ≤ n →\n    let A : (ZMod 2)[X] := X ^ n + X + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $n\\ge 4$ take $A_0=x^n+x+1$, set $A_1=\\operatorname{odd}(A_0)$, and for each $k\\ge 1$ put $A_{2k}=1+M_1A_{2k-1}$ and $A_{2k+1}=\\operatorname{odd}(A_{2k})$.",
+      "id": "odd-recurrence",
+      "lean_fragment": "  let step := fun F : (ZMod 2)[X] => oddPart (1 + M * F)\n  ∀ n : ℕ, 4 ≤ n →\n    let A : (ZMod 2)[X] := X ^ n + X + 1\n    let oddSeq := fun k : ℕ =>\n      Nat.rec (motive := fun _ => (ZMod 2)[X]) (oddPart A) (fun _ F => step F) k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The finite odd subsequence starts at $A_1$ and includes its first occurrence of $1$ as the last term.",
+      "id": "finite-odd-prefix",
+      "lean_fragment": "      ∃ h : ℕ, oddSeq h = 1 ∧ (∀ i : ℕ, i < h → oddSeq i ≠ 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $s$ be the greatest positive integer with $2^{s+1}\\le n$. The conjecture ranges over every positive integer $t\\le s-1$, equivalently every $t\\ge 1$ with $2^{t+2}\\le n$.",
+      "id": "admissible-exponents",
+      "lean_fragment": "    ∀ t : ℕ, 1 ≤ t → 2 ^ (t + 2) ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Gallardo and Rahavandrainy conjectured that, if $s$ is the greatest positive integer with $2^{s+1}\\le n$, then for every positive integer $t\\le s-1$ the finite odd subsequence contains $2^t$ terms of the same degree $d_t$.",
+      "id": "equal-degrees",
+      "lean_fragment": "    ∀ t : ℕ, 1 ≤ t → 2 ^ (t + 2) ≤ n →\n      ∃ h : ℕ, oddSeq h = 1 ∧ (∀ i : ℕ, i < h → oddSeq i ≠ 1) ∧\n        ∃ index : Fin (2 ^ t) → ℕ, StrictMono index ∧\n          (t = 1 → ∀ j, index j = 2 + j.val) ∧\n          (t = 2 → ∀ j, index j = 4 + j.val) ∧\n          ∃ d : ℕ, ∀ j, index j ≤ h ∧ (oddSeq (index j)).natDegree = d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "When $t=1$ the specified terms are $A_5,A_7$. When $t=2$ they are $A_9,A_{11},A_{13},A_{15}$.",
+      "id": "prescribed-small-groups",
+      "lean_fragment": "        ∃ index : Fin (2 ^ t) → ℕ, StrictMono index ∧\n          (t = 1 → ∀ j, index j = 2 + j.val) ∧\n          (t = 2 → ∀ j, index j = 4 + j.val) ∧\n          ∃ d : ℕ, ∀ j, index j ≤ h ∧ (oddSeq (index j)).natDegree = d",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-491c1f813715bfbf3817d82594ddf99dac613457",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the full conjecture, including its two prescribed groups and the inclusive power-of-two boundary. At starting degree thirty-two the allowed exponent three requires eight equal-degree terms, and the complete odd sequence contains at most four.",
+      "credit": "Luis H. Gallardo and Olivier Rahavandrainy posed Conjecture 3.2 in Section 3.2 on page 10 of arXiv:2510.07530v1. Their page 9 table contains the counterexample, and their Theorem 1.2 and Lemma 2.3 give termination and degree monotonicity.",
+      "motivation": "The authors study the degrees along binary polynomial Collatz trajectories. For trinomials of the form x to the n plus x plus one, Conjecture 3.2 specifies how many terms in the finite odd sequence share a degree.",
+      "statement": "Work in $\\mathbb{F}_2[x]$ and let $M_1=x^2+x+1$. An odd polynomial is one coprime to $x(x+1)$. For nonzero $S$, let $v_x(S)$ and $v_{x+1}(S)$ denote the multiplicities of the respective linear factors and define\n$$\n\\operatorname{odd}(S)=\\frac{S}{x^{v_x(S)}(x+1)^{v_{x+1}(S)}}.\n$$\nFor each $n\\ge 4$ take $A_0=x^n+x+1$, set $A_1=\\operatorname{odd}(A_0)$, and for each $k\\ge 1$ put $A_{2k}=1+M_1A_{2k-1}$ and $A_{2k+1}=\\operatorname{odd}(A_{2k})$. The finite odd subsequence starts at $A_1$ and includes its first occurrence of $1$ as the last term.\n\nGallardo and Rahavandrainy conjectured that, if $s$ is the greatest positive integer with $2^{s+1}\\le n$, then for every positive integer $t\\le s-1$ the finite odd subsequence contains $2^t$ terms of the same degree $d_t$. When $t=1$ the specified terms are $A_5,A_7$. When $t=2$ they are $A_9,A_{11},A_{13},A_{15}$.\n\nThe authors’ table on page 9 refutes the conjecture as stated. For $n=32$ it gives the degree list $[32,28,24,24,16,16,16,16,0]$. Here $s=4$ and $t=3$ is allowed, so the conjecture requires eight terms of one degree. The largest multiplicity of a degree in the list is four.",
+      "title": "Gallardo and Rahavandrainy’s 2025 Conjecture 3.2 on equal degrees in binary polynomial Collatz sequences"
+    },
+    "zh": {
+      "contribution": "冻结命题保留两个指定项组和二次幂的等号边界。起始次数为三十二时允许取指数三，此时需要八个同次数项，复算完整奇子序列所得的最高出现次数为四。",
+      "credit": "Luis H. Gallardo 与 Olivier Rahavandrainy 在 arXiv:2510.07530v1 第 10 页提出猜想 3.2。两位作者在第 9 页刊出构成反例的表格，终止性和次数单调性分别见定理 1.2 与引理 2.3。",
+      "motivation": "作者研究二元多项式 Collatz 轨道的次数变化。猜想 3.2 预测给定三项式族的有限奇子序列中有多少项共享同一次数。",
+      "statement": "在 $\\mathbb{F}_2[x]$ 中令 $M_1=x^2+x+1$。与 $x(x+1)$ 互素的多项式称为奇多项式。对非零多项式 $S$，令 $v_x(S)$ 和 $v_{x+1}(S)$ 分别为各自线性因子的重数，并定义\n$$\n\\operatorname{odd}(S)=\\frac{S}{x^{v_x(S)}(x+1)^{v_{x+1}(S)}}.\n$$\n对每个 $n\\ge 4$，取 $A_0=x^n+x+1$，令 $A_1=\\operatorname{odd}(A_0)$。对每个 $k\\ge 1$，令 $A_{2k}=1+M_1A_{2k-1}$，并令 $A_{2k+1}=\\operatorname{odd}(A_{2k})$。有限奇子序列从 $A_1$ 开始，以首次出现的 $1$ 为末项。\n\nGallardo 与 Rahavandrainy 猜测，若 $s$ 为满足 $2^{s+1}\\le n$ 的最大正整数，则对每个满足 $t\\le s-1$ 的正整数 $t$，有限奇子序列中都有 $2^t$ 项的次数同为 $d_t$。当 $t=1$ 时，原文指定 $A_5,A_7$。当 $t=2$ 时，原文指定 $A_9,A_{11},A_{13},A_{15}$。\n\n原文第 9 页的表格给出了反例。取 $n=32$，表中次数依次为 $[32,28,24,24,16,16,16,16,0]$。此时 $s=4$，故允许取 $t=3$，猜想要求八个同次数项。表中同一次数最多出现四次。",
+      "title": "Gallardo 与 Rahavandrainy 的 2025 年猜想 3.2（二元多项式 Collatz 奇子序列中的等次数项）"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-015905-982D-GallardoRahavandrainyCollatzEqualDegrees",
+  "review_scope": {
+    "boundary_cases": "n=4 至 7 时内层范围为空，n=8、16、32 依次首次容许 t=1、2、3。首次一计入序列，后续固定尾部从计数范围排除。",
+    "correspondence": {
+      "conclusion": "有限奇子序列含 2^t 个同次数项。当 t 为一或二且满足量化条件时，分别用原文指定的两项和四项。",
+      "correspondence": "零基 oddSeq j 对应 A₂ⱼ₊₁，h 是首达一的索引。StrictMono index 选出不同位置，natDegree 共同等于 d，并由 t 的分支锁定两组位置。",
+      "definitions": "在 F₂[x] 固定 M₁，剥去 x 与 x+1 的所有幂得到奇部，递推从 A₁ 开始，每步先乘 M₁ 加一再取奇部，并在首次一处终止。",
+      "hypotheses": "n 为至少四的自然数，起始式为 xⁿ+x+1。对每个正整数 t，最大 s 的限制 t≤s−1 等价于 2^(t+2)≤n。",
+      "reviewer": "site-review-c3qrc1WWwS8QcFWM6kOWDzO6v_gYqi5-VD9AQF4s91w",
+      "scope": "冻结命题对应 arXiv:2510.07530v1 第 3.2 节猜想 3.2 的正向全称断言。第 9 页第一张奇子序列次数表的 n=32 行否证该断言。第 10 页猜想 3.3 单独陈述长度等式。",
+      "source_statement": "Section 3.2, Conjecture 3.2, p. 10, transcribed with ^ for superscripts and _ for subscripts. “We have two conjectures for A = x^n + x + 1 when n ≥ 4: Conjecture 3.2. Let s be the greatest positive integer such that n − 2^(s+1) ≥ 0. Then, for any positive integer t ≤ s − 1, the odd sequence contains 2^t polynomials which have the same degree d_t. In particular, d_1 = deg(A_5) = deg(A_7) and d_2 = deg(A_9) = deg(A_11) = deg(A_13) = deg(A_15).”"
+    },
+    "dependencies": "第 3 至 4 页给出乘子、奇部和递推，定理 1.2 及第 7 页推论 2.9 支撑有限前缀，第 6 页引理 2.3 支撑次数单调不增。消去 s 用二次幂的严格单调性。",
+    "domains": "Lean 中 n、t、h、位置和次数取自然数，系数在 ZMod 2，选择函数以 Fin(2^t) 为定义域。",
+    "nonvacuity": "n=32、s=4、t=3 满足全部前提。按第 4 页递推在 F₂[x] 逐步剥离线性因子，复得第 9 页九项次数，首次一位于零基索引 8，最多四项共享同一次数。",
+    "preparer": "site-publication-491c1f813715bfbf3817d82594ddf99dac613457",
+    "reviewer": "site-review-c3qrc1WWwS8QcFWM6kOWDzO6v_gYqi5-VD9AQF4s91w",
+    "source_sha256": "079b607e6bf58fe405af085fc35efd6821955813235556e1cb8dfeaa4349105f",
+    "target_digest": "d0a48c0a240e1dbb3a6d76507ba111a53fb81e3123c8d0482a2ac3be7cd0a923"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Luis H. Gallardo",
+      "Olivier Rahavandrainy"
+    ],
+    "locator": "Section 3.2, Conjecture 3.2 on page 10 and the row for exponent thirty-two in the first odd degree table on page 9.",
+    "path": "README.md",
+    "prior_credit": "Luis H. Gallardo and Olivier Rahavandrainy posed Conjecture 3.2 on page 10. On page 9, their table lists the nine odd degrees for the trinomial with exponent thirty-two. The most frequent degree occurs four times, which supplies a counterexample to the conjecture's requirement of eight equal-degree terms at that exponent. The authors define the transformation in Section 1 and prove termination in Theorem 1.2 and monotonicity of odd degrees in Lemma 2.3.",
+    "revision": "491c1f813715bfbf3817d82594ddf99dac613457",
+    "sha256": "079b607e6bf58fe405af085fc35efd6821955813235556e1cb8dfeaa4349105f"
+  },
+  "source_digest": "079b607e6bf58fe405af085fc35efd6821955813235556e1cb8dfeaa4349105f",
+  "sources": {
+    "README.md": {
+      "sha256": "079b607e6bf58fe405af085fc35efd6821955813235556e1cb8dfeaa4349105f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\n\ndef wishpool_target_prop : Prop :=\n  let M : (ZMod 2)[X] := X ^ 2 + X + 1\n  let oddPart := fun S : (ZMod 2)[X] =>\n    S /ₘ (X ^ S.rootMultiplicity 0 * (X - C 1) ^ S.rootMultiplicity 1)\n  let step := fun F : (ZMod 2)[X] => oddPart (1 + M * F)\n  ∀ n : ℕ, 4 ≤ n →\n    let A : (ZMod 2)[X] := X ^ n + X + 1\n    let oddSeq := fun k : ℕ =>\n      Nat.rec (motive := fun _ => (ZMod 2)[X]) (oddPart A) (fun _ F => step F) k\n    ∀ t : ℕ, 1 ≤ t → 2 ^ (t + 2) ≤ n →\n      ∃ h : ℕ, oddSeq h = 1 ∧ (∀ i : ℕ, i < h → oddSeq i ≠ 1) ∧\n        ∃ index : Fin (2 ^ t) → ℕ, StrictMono index ∧\n          (t = 1 → ∀ j, index j = 2 + j.val) ∧\n          (t = 2 → ∀ j, index j = 4 + j.val) ∧\n          ∃ d : ℕ, ∀ j, index j ≤ h ∧ (oddSeq (index j)).natDegree = d\n",
+    "state": "preparing",
+    "target_digest": "d0a48c0a240e1dbb3a6d76507ba111a53fb81e3123c8d0482a2ac3be7cd0a923"
+  },
+  "target_id": "proposition"
+}
